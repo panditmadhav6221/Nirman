@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="88" viewBox="0 0 300 88" role="img" aria-labelledby="title desc">
+  <title id="title">Incubation Cell logo placeholder</title>
+  <desc id="desc">A placeholder mark for the Incubation Cell logo. Replace with the approved Incubation Cell logo.</desc>
+  <rect width="300" height="88" rx="10" fill="#ffffff"/>
+  <rect x="1" y="1" width="298" height="86" rx="9" fill="none" stroke="#d7dee9" stroke-width="2" stroke-dasharray="6 5"/>
+  <g transform="translate(16 16)">
+    <circle cx="28" cy="28" r="26" fill="#0b2545"/>
+    <path d="M28 44c-7-5-10-11-10-17a10 10 0 0 1 20 0c0 6-3 12-10 17Z" fill="#2dd4bf"/>
+    <path d="M28 21v18M19 28h18" stroke="#0b2545" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="28" cy="28" r="4" fill="#f59e0b"/>
+  </g>
+  <text x="84" y="34" font-family="Georgia, 'Times New Roman', serif" font-size="19" font-weight="700" fill="#0b2545">INCUBATION CELL</text>
+  <text x="84" y="54" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" fill="#0f766e">LOGO PLACEHOLDER</text>
+  <text x="84" y="71" font-family="Arial, Helvetica, sans-serif" font-size="9.5" fill="#5b6b80">Pending institutional approval</text>
+</svg>

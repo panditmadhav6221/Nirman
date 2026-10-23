@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="88" viewBox="0 0 360 88" role="img" aria-labelledby="title desc">
+  <title id="title">College logo placeholder</title>
+  <desc id="desc">A placeholder mark for the college logo. Replace with the approved college logo.</desc>
+  <rect width="360" height="88" rx="10" fill="#ffffff"/>
+  <rect x="1" y="1" width="358" height="86" rx="9" fill="none" stroke="#d7dee9" stroke-width="2" stroke-dasharray="6 5"/>
+  <g transform="translate(16 16)">
+    <path d="M4 16 28 4l24 12-24 12L4 16Z" fill="#0b2545"/>
+    <path d="M12 21v13c0 5 7 8 16 8s16-3 16-8V21L28 30 12 21Z" fill="#0f766e"/>
+    <path d="M52 17v18" stroke="#0b2545" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <text x="92" y="34" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="700" fill="#0b2545">COLLEGE NAME</text>
+  <text x="92" y="55" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4" fill="#0f766e">OFFICIAL LOGO PLACEHOLDER</text>
+  <text x="92" y="72" font-family="Arial, Helvetica, sans-serif" font-size="9.5" fill="#5b6b80">Pending institutional approval — replace before launch</text>
+</svg>

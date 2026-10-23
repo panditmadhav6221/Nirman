@@ -1,0 +1,216 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model CollegeProfile {
+  id             String   @id @default("main")
+  name           String
+  shortName      String
+  description    String
+  mission        String
+  vision         String
+  facilities     String
+  mentorship     String
+  activities     String
+  contactEmail   String
+  contactPhone   String
+  address        String
+  officialUrl    String
+  collegeLogo    String
+  cellLogo       String
+  heroHeadline   String
+  heroDescription String
+  contentNote    String
+  updatedAt      DateTime @updatedAt
+}
+
+model LeadershipProfile {
+  id           String   @id @default(cuid())
+  name         String
+  designation  String
+  imageUrl     String?
+  biography    String
+  displayOrder Int      @default(0)
+  isPublished  Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([isPublished, displayOrder])
+}
+
+model ContentPage {
+  id               String    @id @default(cuid())
+  title            String
+  slug             String    @unique
+  section          String
+  summary          String
+  content          String
+  sourceUrl        String?
+  verificationNote String?
+  lastVerifiedAt   DateTime?
+  status           String    @default("DRAFT")
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  publishedAt      DateTime?
+
+  @@index([status, section])
+}
+
+model Resource {
+  id            String    @id @default(cuid())
+  title         String
+  slug          String    @unique
+  description   String
+  category      String
+  stage         String
+  filePath      String?
+  sourceUrl     String?
+  owner         String?
+  lastUpdatedAt DateTime?
+  status        String    @default("DRAFT")
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  publishedAt   DateTime?
+
+  @@index([status, category])
+}
+
+model Opportunity {
+  id                  String    @id @default(cuid())
+  title               String
+  slug                String    @unique
+  summary             String
+  description         String
+  organization        String
+  category            String
+  stage               String
+  sector              String
+  eligibility         String
+  supportDetails      String
+  amountNote          String?
+  requiredDocuments   String?
+  applicationSteps    String
+  openingDate         DateTime?
+  deadline            DateTime?
+  applicationStatus   String    @default("NEEDS_VERIFICATION")
+  officialUrl         String?
+  sourceUrl           String?
+  verificationStatus  String    @default("NEEDS_VERIFICATION")
+  lastVerifiedAt      DateTime?
+  reviewerNotes       String?
+  isDemo              Boolean   @default(true)
+  status              String    @default("DRAFT")
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+  publishedAt         DateTime?
+
+  @@index([status, category, stage])
+  @@index([status, applicationStatus])
+}
+
+model IdeaOpportunity {
+  id                 String    @id @default(cuid())
+  title              String
+  slug               String    @unique
+  organizer          String
+  description        String
+  eligibility        String
+  applicationProcess String
+  startDate          DateTime?
+  endDate            DateTime?
+  applicationUrl     String?
+  sourceUrl          String?
+  applicationStatus  String    @default("NEEDS_VERIFICATION")
+  lastVerifiedAt     DateTime?
+  isDemo             Boolean   @default(true)
+  status             String    @default("DRAFT")
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+  publishedAt        DateTime?
+
+  @@index([status, applicationStatus])
+}
+
+model AdminUser {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String
+  passwordHash String
+  role         String    @default("EDITOR")
+  isActive     Boolean   @default(true)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  sessions Session[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      AdminUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model MediaAsset {
+  id           String   @id @default(cuid())
+  fileName     String
+  storedName   String   @unique
+  url          String
+  mimeType     String
+  size         Int
+  kind         String
+  isPublic     Boolean  @default(true)
+  uploadedBy   String?
+  createdAt    DateTime @default(now())
+
+  @@index([kind, createdAt])
+}
+
+model Submission {
+  id               String    @id @default(cuid())
+  referenceId      String    @unique
+  name             String
+  email            String
+  department       String
+  academicYear     String
+  ideaTitle        String
+  problemStatement String
+  proposedSolution String
+  targetUsers      String
+  filePath         String?
+  originalFileName String?
+  fileMime         String?
+  fileSize         Int?
+  status           String    @default("NEW")
+  adminNotes       String?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  reviewedAt       DateTime?
+
+  @@index([status, createdAt])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  actorEmail String
+  action     String
+  entityType String
+  entityId   String?
+  metadata   String?
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([entityType, entityId])
+}
